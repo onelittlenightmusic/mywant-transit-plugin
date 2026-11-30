@@ -189,14 +189,16 @@ def html_to_lines(html: str) -> list[str]:
 
 
 def parse_transfer_at(lines: list[str], index: int) -> tuple[str, str, str, int] | None:
-    """乗換駅の "HH:MM着" "HH:MM発" "駅名" の並びを読む。
+    """乗換駅の "HH:MM着" "HH:MM発" "駅名" の並びを読む（"着" の無い到着も）。
 
     起終点は時刻と発着マーカーが別行になるが、乗換駅では時刻に発着が付いて
     到着・出発が続けて並ぶ。返り値は (到着時刻, 出発時刻, 駅名, 次の走査位置)。
     """
     if index + 2 >= len(lines):
         return None
-    arrive = re.match(r"^(\d{1,2}:\d{2})着$", lines[index])
+    # 到着は "HH:MM着"。電車が遅れていて走行位置（"2駅前を出発"）が出ている
+    # 区間では "着" が付かず "HH:MM" だけになる — 次が "HH:MM発" なら乗換駅。
+    arrive = re.match(r"^(\d{1,2}:\d{2})(?:着)?$", lines[index])
     depart = re.match(r"^(\d{1,2}:\d{2})発$", lines[index + 1])
     if not arrive or not depart:
         return None
