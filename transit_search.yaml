@@ -146,6 +146,7 @@ wantType:
 
   parameters:
     - name: from
+      group: route
       description: Departure station or location
       type: string
       required: true
@@ -153,6 +154,7 @@ wantType:
       subType: station
 
     - name: to
+      group: route
       context: place.destination
       description: Destination station or location
       type: string
@@ -161,6 +163,7 @@ wantType:
       subType: station
 
     - name: time
+      group: when
       description: Target time in HH:MM format (optional)
       type: string
       subType: time
@@ -169,6 +172,7 @@ wantType:
       example: "09:30"
 
     - name: arrive_type
+      group: when
       description: 到着 or 出発 (optional, used only when time is specified)
       type: string
       required: false
